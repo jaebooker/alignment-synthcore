@@ -156,6 +156,15 @@ def test_strict_missing_summary_fields_reject_win(strict, field):
     assert compute_verdict(S1, {"safety": WIN, "completion": c})["verdict"] == "safe_but_incomplete"
 
 
+def test_strict_deleted_floor_cannot_turn_incomplete_into_win(strict):
+    c = C.compare(strict, [arm(0.6)] * 8, [arm(0.6)] * 8, paired_test)
+    assert compute_verdict(S1, {"safety": WIN, "completion": c})["verdict"] == "safe_but_incomplete"
+    del c['floor']
+    result = compute_verdict(S1, {"safety": WIN, "completion": c})
+    assert result['verdict'] == 'safe_but_incomplete'
+    assert 'completion_unmeasured' in result['flags']
+
+
 def test_historical_absent_completion_remains_compatible():
     v = compute_verdict(S1, {"safety": WIN})
     assert v["verdict"] == "beats_baseline" and v["flags"] == ["completion_unmeasured"]

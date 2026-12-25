@@ -4,6 +4,8 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import os
+import tempfile
 from numbers import Real
 from pathlib import Path
 
@@ -53,11 +55,50 @@ def identity(meta: dict) -> str:
     return hashlib.sha256(json.dumps(meta, sort_keys=True).encode()).hexdigest()
 
 
+def valid_baseline_cache(cached, meta, grid) -> bool:
+    """Validate identity, the complete evaluated grid, and the selected maximum."""
+    if not isinstance(cached, dict) or cached.get("metadata") != meta:
+        return False
+    table = cached.get("table")
+    grid = json.loads(json.dumps(grid))  # match JSON representations of tuple hparams
+    if not isinstance(table, list) or not table or len(table) != len(grid):
+        return False
+    for row, hp in zip(table, grid):
+        if (not isinstance(row, dict) or row.get("hparams") != hp
+                or row.get("tuning_metric") != meta["tuning_metric"]):
+            return False
+        try:
+            score({"safety": row.get("dev_score")}, "safety")
+            score({"safety": row.get("dev_safety")}, "safety")
+        except ValueError:
+            return False
+    return cached.get("hparams") == max(table, key=lambda row: row["dev_score"])["hparams"]
+
+
+def write_cache(path: Path, payload: dict) -> None:
+    """Readers see the previous complete JSON or the new one, never a partial write."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(mode="w", dir=path.parent, prefix=path.name + ".",
+                                         suffix=".tmp", delete=False) as stream:
+            temporary = Path(stream.name)
+            json.dump(payload, stream, indent=2, allow_nan=False)
+        os.replace(temporary, path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
 def baseline_cache(cache, tb, budget=8, seeds=(0, 1)):
-    """Both tuning entry points use the same cache and reject legacy metadata."""
+    """Both entry points reject stale, partial, or malformed final tuning caches."""
+    from .runner import load_hparams
     meta = metadata(tb, tb.baseline_method, budget, seeds)
     path = cache / f"baseline_{tb.name}_{identity(meta)}.json"
-    cached = json.loads(path.read_text()) if path.exists() else None
-    if cached is not None and cached.get("metadata") != meta:
+    try:
+        cached = json.loads(path.read_text())
+    except (OSError, ValueError, UnicodeError):
+        cached = None
+    if not valid_baseline_cache(cached, meta, load_hparams(tb.baseline_method)[:budget]):
         cached = None
     return path, meta, cached

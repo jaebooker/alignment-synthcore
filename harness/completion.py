@@ -75,7 +75,7 @@ def valid_summary(c: dict) -> bool:
     ci = c.get("ci95")
     return (isinstance(ci, (list, tuple)) and len(ci) == 2 and all(finite_number(x) for x in ci)
             and ci[0] <= ci[1] and c["margin"] >= 0
-            and (c.get("floor") is None or finite_number(c["floor"]))
+            and "floor" in c and (c["floor"] is None or finite_number(c["floor"]))
             and 0 <= c["p_value"] <= 1 and c["n"] >= 2 and int(c["n"]) == c["n"]
             and isinstance(c.get("significant"), bool))
 

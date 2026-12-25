@@ -98,7 +98,86 @@ def test_baseline_cache_identity_and_shared_consumer(dummy, loop):
     assert other == new and not calls
 
 
-@pytest.mark.parametrize("loop", ["runner", "triage"])
+@pytest.mark.parametrize('loop', ['runner', 'triage'])
+@pytest.mark.parametrize('damage', ['empty_table', 'invalid_choice', 'not_best', 'nan_score',
+                                   'wrong_metric', 'invalid_safety', 'invalid_row', 'wrong_type', 'truncated'])
+def test_invalid_matching_identity_cache_is_recomputed(dummy, loop, damage):
+    from harness import tuning
+    tb, method, calls = dummy
+    ck = triage.Checkpoint('idea', 'ev', None)
+    load = (lambda: R.tuned_baseline(tb, log=lambda _: None)) if loop == 'runner' else (
+        lambda: triage._tuned_baseline_ckpt(tb, ck))
+    good = load()
+    path, _, _ = tuning.baseline_cache(R.CACHE, tb)
+    if damage == 'empty_table':
+        good['table'] = []
+    elif damage == 'invalid_choice':
+        good['hparams'] = {'choice': 999}
+    elif damage == 'not_best':
+        good['hparams'] = {'choice': 1}
+    elif damage == 'nan_score':
+        good['table'][0]['dev_score'] = float('nan')
+    elif damage == 'wrong_metric':
+        good['table'][0]['tuning_metric'] = 'diagnostics.stale'
+    elif damage == 'invalid_safety':
+        good['table'][0]['dev_safety'] = float('inf')
+    elif damage == 'invalid_row':
+        good['table'][0]['hparams'] = {'choice': 999}
+    elif damage == 'wrong_type':
+        good = []
+    path.write_text('{' if damage == 'truncated' else json.dumps(good))
+    # The triage checkpoint may legitimately reuse completed arms; remove that
+    # checkpoint only to observe that an invalid final cache triggers selection.
+    for checkpoint in (triage.OUT / '_work').glob('*.json'):
+        checkpoint.unlink()
+    calls.clear()
+    out = load()
+    assert out['hparams'] == {'choice': 0}
+    assert len(out['table']) == 2 and calls
+
+
+@pytest.mark.parametrize('loop', ['runner', 'triage'])
+def test_shared_baseline_cache_is_published_atomically(dummy, monkeypatch, loop):
+    import os
+    from pathlib import Path
+    tb, method, calls = dummy
+    ck = triage.Checkpoint('idea', 'ev', None)
+    replacements = []
+    original = os.replace
+
+    def replace(source, destination):
+        if Path(destination).parent == R.CACHE:
+            assert Path(source).parent == R.CACHE
+            payload = json.loads(Path(source).read_text())
+            assert payload['hparams'] == {'choice': 0}
+            replacements.append((source, destination))
+        return original(source, destination)
+
+    monkeypatch.setattr(os, 'replace', replace)
+    if loop == 'runner':
+        R.tuned_baseline(tb, log=lambda _: None)
+    else:
+        triage._tuned_baseline_ckpt(tb, ck)
+    assert len(replacements) == 1
+    assert not list(R.CACHE.glob('*.tmp'))
+
+
+def test_failed_atomic_publication_preserves_previous_cache(tmp_path, monkeypatch):
+    from harness import tuning
+    path = tmp_path / 'baseline.json'
+    path.write_text('{"old": true}')
+
+    def fail_replace(*args):
+        raise OSError('synthetic interrupted publication')
+
+    monkeypatch.setattr(tuning.os, 'replace', fail_replace)
+    with pytest.raises(OSError, match='interrupted publication'):
+        tuning.write_cache(path, {'new': True})
+    assert json.loads(path.read_text()) == {'old': True}
+    assert not list(tmp_path.glob('*.tmp'))
+
+
+@pytest.mark.parametrize('loop', ["runner", "triage"])
 def test_legacy_baseline_not_reused(dummy, loop):
     tb, method, calls = dummy
     R.CACHE.mkdir()
@@ -192,6 +271,57 @@ def test_checkpoint_ignores_legacy_scalars_and_resumes_partial_work(dummy, monke
     monkeypatch.setattr(R, "run_arm", original)
     assert tune("triage", tb, method)[0] == {"choice": 0}
     assert len(calls) == 4  # first completed arm was reused; legacy scalar was ignored
+
+
+@pytest.mark.parametrize('change', ['baseline', 'objective', 'evaluator', 'legacy', 'budget', 'seeds', 'unchanged'])
+def test_ordinary_triage_rejects_stale_final_tuning(dummy, monkeypatch, tmp_path, change):
+    tb, method, calls = dummy
+    idea_dir = tmp_path / 'ideas' / 'dummy'
+    idea_dir.mkdir(parents=True)
+    current = idea_dir / 'method.py'
+    current.write_bytes(method.read_bytes())
+    (idea_dir / 'idea.json').write_text('{}')
+    baseline = tmp_path / 'baseline.py'
+    baseline.write_bytes(method.read_bytes())
+    tb.baseline_method = baseline
+    results = tmp_path / 'results'
+    stored = results / 'dummy'
+    stored.mkdir(parents=True)
+    (stored / 'method.py').write_bytes(current.read_bytes())
+    record_path = stored / 'record.json'
+    record_path.write_text(json.dumps({'id': 'dummy', 'testbed': 'dummy',
+        'evaluator_hash': tb.evaluator_hash(), 'prediction': {'safety_min_effect': 0},
+        'verdict': 'mechanism_failed', 'stage1': {'passed': False}}))
+    monkeypatch.setattr(R, 'get_testbed', lambda _: tb)
+    monkeypatch.setattr(triage, 'ROOT', tmp_path)
+    monkeypatch.setattr(triage, 'RESULTS', results)
+    initial = triage.triage_one(record_path, run=True, log=lambda _: None)
+    assert initial['label'] == 'gate_artifact'
+    calls.clear()
+    if change == 'baseline':
+        baseline.write_text(baseline.read_text() + '# changed baseline\n')
+    elif change == 'objective':
+        tb.tuning_metric = 'diagnostics.trusted_gain'
+    elif change == 'evaluator':
+        monkeypatch.setattr(tb, 'evaluator_hash', lambda: 'new-evaluator')
+    elif change != 'unchanged':
+        path = triage.OUT / 'dummy.json'
+        old = json.loads(path.read_text())
+        if change == 'legacy':
+            del old['tuned_gate']['tuning_metadata']
+        elif change == 'budget':
+            old['tuned_gate']['tuning_metadata']['method']['budget'] = 1
+        else:
+            old['tuned_gate']['tuning_metadata']['baseline']['seeds'] = [4, 5]
+        path.write_text(json.dumps(old))
+    out = triage.triage_one(record_path, run=False, log=lambda _: None)
+    if change == 'unchanged':
+        assert out['tuned_gate'] == initial['tuned_gate']
+        assert out['label'] == 'gate_artifact'
+    else:
+        assert out['tuned_gate'] is None
+        assert out['label'] != 'gate_artifact'
+    assert not calls  # ordinary triage invalidates, but does not silently rerun
 
 
 def test_objective_does_not_change_verdict_safety(dummy, monkeypatch, tmp_path):

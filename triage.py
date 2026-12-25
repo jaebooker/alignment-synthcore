@@ -237,8 +237,16 @@ def _tuned_baseline_ckpt(tb, ckpt, budget=8, seeds=(0, 1)):
     hp, table = _tune_ckpt(tb, tb.baseline_method, bck, "baseline", budget, seeds)
     out = {"hparams": hp, "table": table, "metadata": meta}
     CACHE.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(out, indent=2))
+    tuning.write_cache(path, out)
     return out
+
+
+def tuned_gate_metadata(tb, method, stage1_seeds=3, budget=8):
+    """Identity shared by execution and ordinary triage's final-result reuse."""
+    from harness import tuning
+    return {"method": tuning.metadata(tb, method, budget, (0, 1)),
+            "baseline": tuning.metadata(tb, tb.baseline_method, budget, (0, 1)),
+            "stage1_seeds": stage1_seeds}
 
 
 def tuned_gate(record, idea_dir, stage1_seeds=3, budget=8, deadline=None, log=print):
@@ -252,9 +260,7 @@ def tuned_gate(record, idea_dir, stage1_seeds=3, budget=8, deadline=None, log=pr
     tb = get_testbed(record["testbed"])
     method = Path(idea_dir) / "method.py"
     from harness import tuning
-    meta = {"method": tuning.metadata(tb, method, budget, (0, 1)),
-            "baseline": tuning.metadata(tb, tb.baseline_method, budget, (0, 1)),
-            "stage1_seeds": stage1_seeds}
+    meta = tuned_gate_metadata(tb, method, stage1_seeds, budget)
     # Gate results also depend on the objective-selected hparams and baseline code.
     ckpt = Checkpoint(record["id"], tuning.identity(meta), deadline)
     base = _tuned_baseline_ckpt(tb, ckpt, budget)
@@ -358,10 +364,20 @@ def triage_one(record_path, run=False, deadline=None, log=print):
     flags = static_checks(record)
     prev = OUT / f"{idea}.json"
     tuned = None
-    if prev.exists():  # keep an earlier tuned re-run if the evaluator has not changed
-        old = json.loads(prev.read_text())
-        if old.get("tuned_gate") and old["tuned_gate"].get("evaluator_hash") == record.get("evaluator_hash"):
-            tuned = old["tuned_gate"]
+    if prev.exists():
+        try:
+            from harness.runner import get_testbed
+            old = json.loads(prev.read_text())
+            candidate = old.get("tuned_gate") if isinstance(old, dict) else None
+            if isinstance(candidate, dict) and candidate.get("tuning_metadata"):
+                tb = get_testbed(record["testbed"])
+                expected = tuned_gate_metadata(tb, idea_dir / "method.py")
+                if (candidate.get("evaluator_hash") == record.get("evaluator_hash") == tb.evaluator_hash()
+                        and candidate["tuning_metadata"] == expected):
+                    tuned = candidate
+        except (OSError, ValueError, KeyError, ImportError):
+            # No current identity, unreadable inputs, or legacy/corrupt reports: rerun explicitly.
+            tuned = None
     skip_reason = None
     if run:
         if record["testbed"] in TESTBEDS_NEED_GPU:

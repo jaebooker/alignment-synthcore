@@ -130,6 +130,11 @@ checkpoints use the same identity for full arm results rather than reusing legac
 safety scalars; completed arms remain resumable under an unchanged identity.
 Triage gate checkpoints also pin both method and baseline identities so a changed
 objective, budget or source cannot reuse toy results from old selected hparams.
+Ordinary triage without `--run` checks that same current identity before reusing a
+saved final tuned-gate report; legacy or stale reports are discarded, not silently rerun.
+Matching cache metadata alone is insufficient: the complete current grid, finite row
+scores, objective and selected maximum must agree. Invalid/truncated JSON is a cache
+miss. Both baseline writers publish complete JSON by an atomic same-directory replace.
 Method records expose tuning metadata too. Source identity covers the method file;
 changes to imported dependencies still require the appropriate evaluator/version
 update. Old cache files are left on disk but are not used for new selections.
@@ -141,6 +146,7 @@ report. A safety win then becomes `safe_but_incomplete` with
 data or the decision summary is absent, malformed or nonfinite. Measurements
 must include at least two paired seeds with finite numeric values; summary means,
 difference, CI, margin, optional floor, sample count and test fields are validated.
+The `floor` key must be present; explicit `None`, not an absent field, means no floor.
 Valid measurements use the existing margin/floor gate; completion declared as
 `"safety"` remains implied by the safety test. The option defaults to `False`,
 preserving historical unmeasured records as flagged safety wins. Detector/monitor

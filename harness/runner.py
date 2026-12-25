@@ -276,7 +276,7 @@ def tuned_baseline(tb, budget=8, log=print, seeds=(0, 1)) -> dict:
     log(f"  tuning baseline for {tb.name}")
     hp, table = tune(tb, tb.baseline_method, budget, seeds, log=log)
     out = {"hparams": hp, "table": table, "metadata": meta}
-    path.write_text(json.dumps(out, indent=2))
+    tuning.write_cache(path, out)
     return out
 
 
