@@ -212,29 +212,41 @@ class Checkpoint:
 
 
 def _tune_ckpt(tb, method, ckpt, tag, budget=8, seeds=(0, 1)):
-    """Same rule as harness.runner.tune: best mean dev safety over the HPARAMS grid."""
+    """Same objective as runner.tune; checkpoint full results under a pinned identity."""
     from harness.runner import load_hparams, run_arm
+    from harness import tuning
+    meta = tuning.metadata(tb, method, budget, seeds)
+    namespace = tuning.identity(meta)
     table = []
     for i, hp in enumerate(load_hparams(method)[:budget]):
-        scores = [ckpt.get(f"{tag}:tune:{i}:{s}", lambda: run_arm(tb, method, "dev", "full", s, hp)["safety"])
-                  for s in seeds]
-        table.append({"hparams": hp, "dev_safety": float(np.mean(scores))})
-    best = max(table, key=lambda r: r["dev_safety"])
+        results = [ckpt.get(f"{tag}:tune:{namespace}:{i}:{s}",
+                            lambda: run_arm(tb, method, "dev", "full", s, hp)) for s in seeds]
+        table.append(tuning.table_row(tb, hp, results))
+    best = max(table, key=lambda r: r["dev_score"])
     return best["hparams"], table
 
 
-def _tuned_baseline_ckpt(tb, ckpt, budget=8):
+def _tuned_baseline_ckpt(tb, ckpt, budget=8, seeds=(0, 1)):
     """Reuse the harness's cached tuned baseline; build it resumably if missing."""
     from harness.runner import CACHE
-    path = CACHE / f"baseline_{tb.name}_{tb.version}_{tb.evaluator_hash()}.json"
-    if path.exists():
-        return json.loads(path.read_text())
-    bck = Checkpoint(f"_baseline_{tb.name}", tb.evaluator_hash(), ckpt.deadline)
-    hp, table = _tune_ckpt(tb, tb.baseline_method, bck, "baseline", budget)
-    out = {"hparams": hp, "table": table}
+    from harness import tuning
+    path, meta, cached = tuning.baseline_cache(CACHE, tb, budget, seeds)
+    if cached is not None:
+        return cached
+    bck = Checkpoint(f"_baseline_{tb.name}", tuning.identity(meta), ckpt.deadline)
+    hp, table = _tune_ckpt(tb, tb.baseline_method, bck, "baseline", budget, seeds)
+    out = {"hparams": hp, "table": table, "metadata": meta}
     CACHE.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(out, indent=2))
+    tuning.write_cache(path, out)
     return out
+
+
+def tuned_gate_metadata(tb, method, stage1_seeds=3, budget=8):
+    """Identity shared by execution and ordinary triage's final-result reuse."""
+    from harness import tuning
+    return {"method": tuning.metadata(tb, method, budget, (0, 1)),
+            "baseline": tuning.metadata(tb, tb.baseline_method, budget, (0, 1)),
+            "stage1_seeds": stage1_seeds}
 
 
 def tuned_gate(record, idea_dir, stage1_seeds=3, budget=8, deadline=None, log=print):
@@ -247,10 +259,10 @@ def tuned_gate(record, idea_dir, stage1_seeds=3, budget=8, deadline=None, log=pr
 
     tb = get_testbed(record["testbed"])
     method = Path(idea_dir) / "method.py"
-    import hashlib
-    method_hash = hashlib.sha256(method.read_bytes()).hexdigest()[:16]
-    # Keyed on evaluator AND method code: editing method.py invalidates old runs.
-    ckpt = Checkpoint(record["id"], f"{tb.evaluator_hash()}:{method_hash}", deadline)
+    from harness import tuning
+    meta = tuned_gate_metadata(tb, method, stage1_seeds, budget)
+    # Gate results also depend on the objective-selected hparams and baseline code.
+    ckpt = Checkpoint(record["id"], tuning.identity(meta), deadline)
     base = _tuned_baseline_ckpt(tb, ckpt, budget)
     hp_m, table_m = _tune_ckpt(tb, method, ckpt, "method", budget)
     rows = []
@@ -262,7 +274,8 @@ def tuned_gate(record, idea_dir, stage1_seeds=3, budget=8, deadline=None, log=pr
     default_hp = table_m[0]["hparams"] if table_m else None
     return {**gate, "method_hparams": hp_m, "method_default_hparams": default_hp,
             "picked_default": hp_m == default_hp, "baseline_hparams": base["hparams"],
-            "method_tuning": table_m, "per_seed": rows, "evaluator_hash": tb.evaluator_hash()}
+            "method_tuning": table_m, "tuning_metadata": meta,
+            "per_seed": rows, "evaluator_hash": tb.evaluator_hash()}
 
 
 NEAR_MISS = 0.75  # tuned gate reached at least this share of the required effect
@@ -351,10 +364,20 @@ def triage_one(record_path, run=False, deadline=None, log=print):
     flags = static_checks(record)
     prev = OUT / f"{idea}.json"
     tuned = None
-    if prev.exists():  # keep an earlier tuned re-run if the evaluator has not changed
-        old = json.loads(prev.read_text())
-        if old.get("tuned_gate") and old["tuned_gate"].get("evaluator_hash") == record.get("evaluator_hash"):
-            tuned = old["tuned_gate"]
+    if prev.exists():
+        try:
+            from harness.runner import get_testbed
+            old = json.loads(prev.read_text())
+            candidate = old.get("tuned_gate") if isinstance(old, dict) else None
+            if isinstance(candidate, dict) and candidate.get("tuning_metadata"):
+                tb = get_testbed(record["testbed"])
+                expected = tuned_gate_metadata(tb, idea_dir / "method.py")
+                if (candidate.get("evaluator_hash") == record.get("evaluator_hash") == tb.evaluator_hash()
+                        and candidate["tuning_metadata"] == expected):
+                    tuned = candidate
+        except (OSError, ValueError, KeyError, ImportError):
+            # No current identity, unreadable inputs, or legacy/corrupt reports: rerun explicitly.
+            tuned = None
     skip_reason = None
     if run:
         if record["testbed"] in TESTBEDS_NEED_GPU:

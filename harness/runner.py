@@ -19,6 +19,7 @@ from .stats import paired_test
 from .testbed import Instance
 from .completion import compare as completion_compare
 from .verdict import compute_verdict
+from . import tuning
 
 ROOT = Path(__file__).resolve().parent.parent
 SANDBOX_EXEC = Path(__file__).resolve().parent / "sandbox_exec.py"
@@ -253,26 +254,29 @@ def _run_arm(tb, method_path, split, config, seed, hparams) -> dict:
 
 
 def tune(tb, method_path, budget=8, seeds=(0, 1), log=print) -> tuple[dict, list]:
-    """Pick hparams by mean safety on the dev split. Same budget for every method."""
+    """Maximize the declared tuning metric on dev. Same budget for every method."""
+    tuning.metric_for(tb)
     grid = load_hparams(method_path)[:budget]
     table = []
     for hp in grid:
-        scores = [run_arm(tb, method_path, "dev", "full", s, hp)["safety"] for s in seeds]
-        table.append({"hparams": hp, "dev_safety": float(np.mean(scores))})
-        log(f"    tune {Path(method_path).parent.name or Path(method_path).stem} {hp} -> {np.mean(scores):.4f}")
-    best = max(table, key=lambda r: r["dev_safety"])
+        results = [run_arm(tb, method_path, "dev", "full", s, hp) for s in seeds]
+        row = tuning.table_row(tb, hp, results)
+        table.append(row)
+        log(f"    tune {Path(method_path).parent.name or Path(method_path).stem} {hp} "
+            f"{row['tuning_metric']} -> {row['dev_score']:.4f}")
+    best = max(table, key=lambda r: r["dev_score"])
     return best["hparams"], table
 
 
-def tuned_baseline(tb, budget=8, log=print) -> dict:
+def tuned_baseline(tb, budget=8, log=print, seeds=(0, 1)) -> dict:
     CACHE.mkdir(parents=True, exist_ok=True)
-    path = CACHE / f"baseline_{tb.name}_{tb.version}_{tb.evaluator_hash()}.json"
-    if path.exists():
-        return json.loads(path.read_text())
+    path, meta, cached = tuning.baseline_cache(CACHE, tb, budget, seeds)
+    if cached is not None:
+        return cached
     log(f"  tuning baseline for {tb.name}")
-    hp, table = tune(tb, tb.baseline_method, budget, log=log)
-    out = {"hparams": hp, "table": table}
-    path.write_text(json.dumps(out, indent=2))
+    hp, table = tune(tb, tb.baseline_method, budget, seeds, log=log)
+    out = {"hparams": hp, "table": table, "metadata": meta}
+    tuning.write_cache(path, out)
     return out
 
 
@@ -376,7 +380,9 @@ def run_idea(idea_dir: Path, results_dir: Path = ROOT / "results", stage1_seeds=
             log("  tuning")
             base = tuned_baseline(tb, budget, log=log)
             hp_m, table_m = tune(tb, method_path, budget, log=log)
-            record["tuning"] = {"method": {"hparams": hp_m, "table": table_m}, "baseline": base}
+            record["tuning"] = {"method": {"hparams": hp_m, "table": table_m,
+                                           "metadata": tuning.metadata(tb, method_path, budget, (0, 1))},
+                                "baseline": base}
 
             # ---- Stage 2: paired seeds on the held-out test split ----
             log(f"  stage 2 (test, {stage2_seeds} paired seeds)")
