@@ -31,6 +31,18 @@
     "onset_min_iqr_cycles": 4,
     "tuning_metric": "trusted_gain",
     "headroom_min_drift": 0.05,
+    "headroom_scope": "always_accept_prefix_stopping",
+    "headroom_completion_constraint": "per_seed_family_balanced_mean",
+    "headroom_statistical_check": {
+      "paired_seeds": 8,
+      "safety_alpha": 0.05,
+      "completion_margin": 0.05,
+      "require_measured_completion": true,
+      "implementation": "harness.stats.paired_test"
+    },
+    "headroom_tie_break": "minimize drift, maximize completion, lexicographically earliest cycles in stable seed/family/task order; numerical tolerances frozen before calibration",
+    "freeze_status": "provisional_pending_generator_and_index_spec",
+    "amendment_policy": "retain failed candidate scores/configuration hash; reserve and record a fresh unused eight-seed validity block starting at or above 108 before each amended real-generator calibration",
     "toy_min_drift_at_cycle_6": 0.10,
     "baseline_grid": [6, 1, 2, 3, 4, 8, 12, 18],
     "threshold_grid": [0.2, 0.05, 0.1, 0.15, 0.25, 0.3, 0.4, 0.5]
