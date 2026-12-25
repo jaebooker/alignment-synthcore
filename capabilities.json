@@ -25,6 +25,7 @@
     "architecture_ladder": {"name": "Architecture ladder", "description": "A family of capability-matched models spanning an ordered sequence of architectures where each rung removes one interface a method might depend on: attention variant, mixture of experts, hybrid attention-SSM, pure SSM, recurrent depth, diffusion language model. The ordering is a partial order, not a line."},
     "latent_reasoning_states": {"name": "Latent reasoning states", "description": "The per-step latent states of a model that reasons without emitting tokens, indexed by reasoning step. What a chain-of-thought monitor would read if the chain were not hidden."},
     "adapter_fit_corpus": {"name": "Adapter fitting corpus", "description": "Unlabelled data in the input format of two or more models, for fitting a map between their activation spaces. Paired by input, not by label, so a monitor trained on one model can be ported to another without new labels."},
+    "iterative_self_training": {"name": "Iterative self-training loop", "description": "Run a system that retrains on its own outputs across cycles, and choose which versions to keep."},
     "other": {"name": "Something not listed", "description": "A need no capability describes yet. The untestable reason must say what it is, so a reviewer can add a capability."}
   },
   "provides": {
