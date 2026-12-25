@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/Users/jaesonbooker/Downloads/alignment-synthcore/experiments/local_three_pilots/run.py", line 5, in <module>
+    from scipy.optimize import linear_sum_assignment
+ModuleNotFoundError: No module named 'scipy'

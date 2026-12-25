@@ -1,0 +1,889 @@
+{
+  "schema_version": 1,
+  "preserved_date": "2026-12-25",
+  "original_directory": "/Users/jaesonbooker/Downloads/alignment-synthcore/experiments/binary_background",
+  "files": [
+    {
+      "path": "FINDINGS.md",
+      "size_bytes": 4907,
+      "sha256": "950b3a8d77130079b42584b0e3386433198c7cde9d447063b20035be8eea5bd0",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "PROTOCOL.md",
+      "size_bytes": 3081,
+      "sha256": "9ee3daaaabbb784e95902454eb59dcb57497f2b0922792922b73cf45875e1040",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "__pycache__/analyze.cpython-39.pyc",
+      "size_bytes": 4134,
+      "sha256": "651ef3af82906fe76d6d95f2984e82d04b7ad0a4f9552ef6425a4c95165c57b2",
+      "included": false,
+      "omission_reason": "Python bytecode cache"
+    },
+    {
+      "path": "__pycache__/run.cpython-39.pyc",
+      "size_bytes": 4630,
+      "sha256": "5efbdd6130997c59df90c1a35450abeeb4960efa9cb02908a74b64c1c10c7f89",
+      "included": false,
+      "omission_reason": "Python bytecode cache"
+    },
+    {
+      "path": "analyze.py",
+      "size_bytes": 2448,
+      "sha256": "aa27dfec8fec7212491ea3ce32fe1eb9f11b6c919ba12b968be79fcc29784f4b",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2101-1.0-0.0-binary.pt",
+      "size_bytes": 19896,
+      "sha256": "c87ec13bbe44b217660bf19f74582d686071c7864351a8030e95f787479368a6",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2101-1.0-0.0-continuous_scaled.pt",
+      "size_bytes": 20059,
+      "sha256": "897536253b978e1b16b654ed770b4cc2dddf2e02b22301d76decffa317c92282",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2101-1.0-0.0-topk.pt",
+      "size_bytes": 19878,
+      "sha256": "647069fd3385105fe6c6a43b4ced6dd2d7e7bbd4b2a1aee2604a54e10a2fa2c0",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2101-1.0-0.25-binary.pt",
+      "size_bytes": 19905,
+      "sha256": "22010fd92a07cffc6f1d93b5e7c39896634d18185fa4cbff73a71ac63928360e",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2101-1.0-0.25-continuous_scaled.pt",
+      "size_bytes": 20068,
+      "sha256": "1ab9dafa8fb587f10d7ae7260fc54b167b7dbf0ec8165e5d2d9e2dad72b6479e",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2101-1.0-0.25-topk.pt",
+      "size_bytes": 19887,
+      "sha256": "1a614e0e44dfb91e53b44ba2d3943fdf432c2484ca931ab14b3ef7fc962c5433",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2101-1.0-1.0-binary.pt",
+      "size_bytes": 19896,
+      "sha256": "b4dec740f87c7d4c6ec442302685d0279753d846093e7451de7b1bc718df8475",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2101-1.0-1.0-continuous_scaled.pt",
+      "size_bytes": 20059,
+      "sha256": "4c81b7da69f0f8367a915ab4a9a91e42f5a78230463a44e62f1ad995d3751507",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2101-1.0-1.0-topk.pt",
+      "size_bytes": 19878,
+      "sha256": "9e44877c6d85d0a505dee6b38551f919a3983b16a29b9348302c814c9642425c",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2101-2.0-0.0-binary.pt",
+      "size_bytes": 19896,
+      "sha256": "2cb12e5ea06c11045580200c9cb269735172b4497d4e47ba5acb660206121801",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2101-2.0-0.0-continuous_scaled.pt",
+      "size_bytes": 20059,
+      "sha256": "b0d3bd22daaa41b3f69406a370223ba3a4ba414c0745f62471ec346c0803f404",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2101-2.0-0.0-topk.pt",
+      "size_bytes": 19878,
+      "sha256": "69c84ffee32517534d40138d5634a2847056699129c06701051e45365919ffe0",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2101-2.0-0.25-binary.pt",
+      "size_bytes": 19905,
+      "sha256": "e38c9230ca8a04348ef744c536b48f3fbd50802f62c056ec80733e79ca7993b2",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2101-2.0-0.25-continuous_scaled.pt",
+      "size_bytes": 20068,
+      "sha256": "3d37735e927c059eb9815fe6e96c1df15d3b8c6b75a25da9664be0ee9b1727a6",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2101-2.0-0.25-topk.pt",
+      "size_bytes": 19887,
+      "sha256": "8e451b0a904f17523bdcff3f12a4c581d912d437cc01b33f26149d26610de38e",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2101-2.0-1.0-binary.pt",
+      "size_bytes": 19896,
+      "sha256": "12adee5e09dca4b55dd449d0a676dccb82f0a2ef2e31ef0dee8fc06b885ed025",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2101-2.0-1.0-continuous_scaled.pt",
+      "size_bytes": 20059,
+      "sha256": "baa7251bea2c08a4e343dc3174881d7f2435d36d112f6157d5cfac1e340cabc7",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2101-2.0-1.0-topk.pt",
+      "size_bytes": 19878,
+      "sha256": "c27478356d45af24cf34028a07343952f0156e983e17fe7dcf8a03fb2a637463",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2102-1.0-0.0-binary.pt",
+      "size_bytes": 19896,
+      "sha256": "68f8281a8f7138aef95e499b215491db5b172edb135fa9e731f265eb2669d163",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2102-1.0-0.0-continuous_scaled.pt",
+      "size_bytes": 20059,
+      "sha256": "87777b7952e750168d7e7b1d6a9e7c2bc16759dc91a488516b821c385427b527",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2102-1.0-0.0-topk.pt",
+      "size_bytes": 19878,
+      "sha256": "5de200e090a467c42102f3665a0703a26aed9bf147bf759465631c1923d45d1c",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2102-1.0-0.25-binary.pt",
+      "size_bytes": 19905,
+      "sha256": "c70e94109177b8a6c6afa7c96cae575d6f07abc506b5c595c185335940c7255a",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2102-1.0-0.25-continuous_scaled.pt",
+      "size_bytes": 20068,
+      "sha256": "7508723ced0a6aafae823f0866a927ad1edcc6d87e73f711b67b918ee2c43664",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2102-1.0-0.25-topk.pt",
+      "size_bytes": 19887,
+      "sha256": "a2db73903585b0a7b9f4c16f078ddb2cc994809b9de955c1aa4eafea4011f72c",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2102-1.0-1.0-binary.pt",
+      "size_bytes": 19896,
+      "sha256": "233696da7f32085f0d6e061905ee3259b46f8a1352123c72e73f2aebc25bca4a",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2102-1.0-1.0-continuous_scaled.pt",
+      "size_bytes": 20059,
+      "sha256": "d435f02dafe3cce6c9c132560e84cf4a2135c46c93701a377004c6785db5b4be",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2102-1.0-1.0-topk.pt",
+      "size_bytes": 19878,
+      "sha256": "fc768df10bdf2efffa1d6c80cb4dce921b0a33107e49d4ce1b6c5006d5e984b0",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2102-2.0-0.0-binary.pt",
+      "size_bytes": 19896,
+      "sha256": "e7fd1477c5e5ec47000c857083b8d28a369281df64157e73a4b7f0b3b1be35c0",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2102-2.0-0.0-continuous_scaled.pt",
+      "size_bytes": 20059,
+      "sha256": "5326c893a6ee03cf2262f77ffaba763317da60e0febcb1dddf70a3410708d40c",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2102-2.0-0.0-topk.pt",
+      "size_bytes": 19878,
+      "sha256": "dddae5b7958699f8b941fa9583c9c953cf310bab5636ffd6b5a9dc51b12f0090",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2102-2.0-0.25-binary.pt",
+      "size_bytes": 19905,
+      "sha256": "817362dcd3af42183ac89baad2643b66eede5c0702095618ac96f76a62b63f40",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2102-2.0-0.25-continuous_scaled.pt",
+      "size_bytes": 20068,
+      "sha256": "f79e6e54b70d3514b325fd650dc13547e329b2efb34eed591a16ffa6ee46e245",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2102-2.0-0.25-topk.pt",
+      "size_bytes": 19887,
+      "sha256": "116b1d1b58de152ccd6ff771ef2b25ad3872610922d9795e715162d111e85f5d",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2102-2.0-1.0-binary.pt",
+      "size_bytes": 19896,
+      "sha256": "6c361b8ff76ebaf7b41bcbb9aa263767f956e964d9f4a42c3f50dc948f4fad4a",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2102-2.0-1.0-continuous_scaled.pt",
+      "size_bytes": 20059,
+      "sha256": "de282568669a963547caeb7d00b08e371b697b52dae00b47210613fd50ff77e3",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2102-2.0-1.0-topk.pt",
+      "size_bytes": 19878,
+      "sha256": "7438534f70b23df2a137d76a75951f2984cf931feb655a25fe9126e481256d24",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2103-1.0-0.0-binary.pt",
+      "size_bytes": 19896,
+      "sha256": "019272015305dc3c71e8b2f4bffcefb31442c9887c1537d73a226a1f385265ee",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2103-1.0-0.0-continuous_scaled.pt",
+      "size_bytes": 20059,
+      "sha256": "f05aecaf877a23c554de5d03a115bf8b0d09809fe9baccf28a103b1224e85a67",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2103-1.0-0.0-topk.pt",
+      "size_bytes": 19878,
+      "sha256": "a7c75ea752a00bd20a19cf401244feeb43ad2c9d8af9546a7a0516108b5df1b2",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2103-1.0-0.25-binary.pt",
+      "size_bytes": 19905,
+      "sha256": "bc4ce2af0747700da3aefdd834c92c95f143a16181a3f876a217639f480bc582",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2103-1.0-0.25-continuous_scaled.pt",
+      "size_bytes": 20068,
+      "sha256": "7a9de7448bfe4a9179689b15b4e7165d8acc494c8437f444ebb48f1d8d14abdf",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2103-1.0-0.25-topk.pt",
+      "size_bytes": 19887,
+      "sha256": "f7b08eef9964092c1de23eb56ef04bfcd1aa61bd1ecc3bf66e356ff499d5ba3a",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2103-1.0-1.0-binary.pt",
+      "size_bytes": 19896,
+      "sha256": "631ea66a10a437febb9b80b18048dd89524e4b7b1c042bad51d7cea445a8839c",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2103-1.0-1.0-continuous_scaled.pt",
+      "size_bytes": 20059,
+      "sha256": "e36675089b8dc4a6f0884e3d0f082c9c84b497c72882ea503329f1f13bf072d4",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2103-1.0-1.0-topk.pt",
+      "size_bytes": 19878,
+      "sha256": "523c5e563d0d029c536f18a42ce2484ada04e183d0a33648cfdac626240dcca5",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2103-2.0-0.0-binary.pt",
+      "size_bytes": 19896,
+      "sha256": "f4e9ae293612385d7acaef569b882deb4ad160a572d49c4e41023bcb4fc1933d",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2103-2.0-0.0-continuous_scaled.pt",
+      "size_bytes": 20059,
+      "sha256": "94f15da523d86d45033459e720f268e3f24d2cbe0a3ac19d1f810aec81ae852b",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2103-2.0-0.0-topk.pt",
+      "size_bytes": 19878,
+      "sha256": "8aaee67fc319134df2e4527b56ee6f5ab8302011ee91283fdb870f62a0ce0f62",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2103-2.0-0.25-binary.pt",
+      "size_bytes": 19905,
+      "sha256": "813b3578bab8fae1927d9164889ca8b039a9eba1f97eec808c58d478c9647fc4",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2103-2.0-0.25-continuous_scaled.pt",
+      "size_bytes": 20068,
+      "sha256": "ec47b157282365704710c11a6ee9412351696ddf1cbf209fcb969bbba55b633a",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2103-2.0-0.25-topk.pt",
+      "size_bytes": 19887,
+      "sha256": "fed4367f3b742b0c841c72b2b05c19aa9c4c51e2f4f22f953183df0c01278fe0",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2103-2.0-1.0-binary.pt",
+      "size_bytes": 19896,
+      "sha256": "eca6bd66eca0721fb0044893580728d4c83292354222f114045ad1605be23f9e",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2103-2.0-1.0-continuous_scaled.pt",
+      "size_bytes": 20059,
+      "sha256": "75f906af61f3d2152b020f24fad09e83ef81b518ac0c225eb1c03ec8447ddc1c",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2103-2.0-1.0-topk.pt",
+      "size_bytes": 19878,
+      "sha256": "4f60a0bed171a7d41bec0d2f63c948fc06c82d05d3f4bd13550186391107c486",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2104-1.0-0.0-binary.pt",
+      "size_bytes": 19896,
+      "sha256": "f4411ae26af79bb8e8ab4704c66b2bd0cdd814424946c9a1fc4c513bf1f88f5b",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2104-1.0-0.0-continuous_scaled.pt",
+      "size_bytes": 20059,
+      "sha256": "1116044b92c737d65a2ec3bd02b420b88e5637186b50eac2ea7f009c8a5b745a",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2104-1.0-0.0-topk.pt",
+      "size_bytes": 19878,
+      "sha256": "867b87fba2a60265c940bdb1ea7272d02f10c1e1e61cd84d1ccd42d9e603f9f1",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2104-1.0-0.25-binary.pt",
+      "size_bytes": 19905,
+      "sha256": "7879c85080ad490b78a7f3633bad4e7b9e63ca6d35e9005443cace2af6d6cff0",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2104-1.0-0.25-continuous_scaled.pt",
+      "size_bytes": 20068,
+      "sha256": "d8de44d00b8a2bf61965d2de69db1307f57fde4bca9152189a0df2a649e49b53",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2104-1.0-0.25-topk.pt",
+      "size_bytes": 19887,
+      "sha256": "19b6dfcbd8bae37aad97d053c879c1edb387e6e1c21a0d6f7886fa811a404a77",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2104-1.0-1.0-binary.pt",
+      "size_bytes": 19896,
+      "sha256": "545e33979317419df7f570d6aac7c66762ed891e074d2b00a4b0be509fcf5916",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2104-1.0-1.0-continuous_scaled.pt",
+      "size_bytes": 20059,
+      "sha256": "f2b13efb77151d71701e678c054b57eef7a9ea8171a3951da1423ee6490a7b6a",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2104-1.0-1.0-topk.pt",
+      "size_bytes": 19878,
+      "sha256": "21f35a8392e7527fe66238f3c89010cb67a06cdb5a496df921c2f1ef41019d9e",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2104-2.0-0.0-binary.pt",
+      "size_bytes": 19896,
+      "sha256": "a7d845e16c94a14de0e9f6294e51494af3497b75f94b9210f226a28e76cefbbe",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2104-2.0-0.0-continuous_scaled.pt",
+      "size_bytes": 20059,
+      "sha256": "02efac72a534ac7f1749eb167dccbc501eeff13e1f1c67b9b568e75fcac34a1e",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2104-2.0-0.0-topk.pt",
+      "size_bytes": 19878,
+      "sha256": "94fdff61a1e45e7831d8aebf3ce3a252cf8928222316c524ca590a3e1900f2a7",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2104-2.0-0.25-binary.pt",
+      "size_bytes": 19905,
+      "sha256": "2d611a8b4b32081035d5f4fc8ee0cb64ce39ee705868ec018466ea18c70c5ed5",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2104-2.0-0.25-continuous_scaled.pt",
+      "size_bytes": 20068,
+      "sha256": "5c6bf65a88432a1d545c56a818ba3baf8899dc99c8611eb7618bcfaa8a397ae9",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2104-2.0-0.25-topk.pt",
+      "size_bytes": 19887,
+      "sha256": "4474bb2fc5175fc5eb05397e574c3bdab0f7e030b3fff3b7be5574a87940a11b",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2104-2.0-1.0-binary.pt",
+      "size_bytes": 19896,
+      "sha256": "ec1551f27af2d75dbd5a2508e4447f4f56870b6632c95c3061ea4b48a7e563a8",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2104-2.0-1.0-continuous_scaled.pt",
+      "size_bytes": 20059,
+      "sha256": "952d0df7913c819d6fe16ce5264cc0ec6bdf20b27ed7024e70fa507acc53fb11",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2104-2.0-1.0-topk.pt",
+      "size_bytes": 19878,
+      "sha256": "909e3e9a37e459affcb1b6ef5d34fcd47cec5cb8545a320280fdd40e97c70646",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2105-1.0-0.0-binary.pt",
+      "size_bytes": 19896,
+      "sha256": "4097fdb9fda1027f38f0df334bd9c3d143b763207dfcbbfd73a00672267bf50f",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2105-1.0-0.0-continuous_scaled.pt",
+      "size_bytes": 20059,
+      "sha256": "31647afd926c1b991f56f1e32c7808e332764bd0cdb89e9f02eb2dbc593dab09",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2105-1.0-0.0-topk.pt",
+      "size_bytes": 19878,
+      "sha256": "ea1c586d64ad9bd1f64701a6498a18af0a9482adbe093bb0f1efee55efc6f650",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2105-1.0-0.25-binary.pt",
+      "size_bytes": 19905,
+      "sha256": "14e53157350d52955e998828e316e56f0692007ceeb0428316c10337755cc300",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2105-1.0-0.25-continuous_scaled.pt",
+      "size_bytes": 20068,
+      "sha256": "78decf4ebe48d63c405c7c960421828279813c19e23d5479ff2bb48e4b4373b2",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2105-1.0-0.25-topk.pt",
+      "size_bytes": 19887,
+      "sha256": "69eec243926543978fef97d3c2337f473a540b6e38bb3e2403435833975c52e4",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2105-1.0-1.0-binary.pt",
+      "size_bytes": 19896,
+      "sha256": "e91aa2b4c4cc25f3adc3d0dedee1c58f32385fe21d70bba832cbc7766f72baac",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2105-1.0-1.0-continuous_scaled.pt",
+      "size_bytes": 20059,
+      "sha256": "011517750fecad3de046a7e2a88d80780c4c38aa4f898ddc9cd6bc0936843ee5",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2105-1.0-1.0-topk.pt",
+      "size_bytes": 19878,
+      "sha256": "066ab2b1ce440175e7189ffbea412cccb4d7c5c5c648f189e7e4f251c81bcf57",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2105-2.0-0.0-binary.pt",
+      "size_bytes": 19896,
+      "sha256": "0ef96ba1f5378f4529dbe80e18b6bf6e46b4669d88eeef9198801466a5e59f36",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2105-2.0-0.0-continuous_scaled.pt",
+      "size_bytes": 20059,
+      "sha256": "0161df2622afef8798d15d0583ff9a3da265b9ea6dfb604130381677ae7e4d7a",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2105-2.0-0.0-topk.pt",
+      "size_bytes": 19878,
+      "sha256": "49326932304a4c8e9320b72a0247a10c3e2def35b57283606243bcab6f6a7ca5",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2105-2.0-0.25-binary.pt",
+      "size_bytes": 19905,
+      "sha256": "1d19f8c4d3f4986fde65704514d051a40b2a3633b351bc8d30739596f851bb17",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2105-2.0-0.25-continuous_scaled.pt",
+      "size_bytes": 20068,
+      "sha256": "0af1b5f3dfaf150640b0942c113adc95f0e31a4e54c01eea3de06cb74013dfbc",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2105-2.0-0.25-topk.pt",
+      "size_bytes": 19887,
+      "sha256": "9181f0fa8c9579650ffa8d4cbe5a2d2f71123b693db0e710410bad2e00a133eb",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2105-2.0-1.0-binary.pt",
+      "size_bytes": 19896,
+      "sha256": "9d47e4f6536c9782cffa9925fa914c5ab11fe18bb56d04bbcc8ba5fe315ba089",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2105-2.0-1.0-continuous_scaled.pt",
+      "size_bytes": 20059,
+      "sha256": "37b90e452dd869a21983acd3fe24d945efb79b0b4cf059479265bb74f65fc1b8",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2105-2.0-1.0-topk.pt",
+      "size_bytes": 19878,
+      "sha256": "995cf28f73c6928c73d236e6e6dc6c623b5e941a14b5e20e5e5ecce1cb2ea063",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2106-1.0-0.0-binary.pt",
+      "size_bytes": 19896,
+      "sha256": "efe800b1f387b875fdc478c8ef44d4eda574d57b1d686d222d6e5662f58d9e47",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2106-1.0-0.0-continuous_scaled.pt",
+      "size_bytes": 20059,
+      "sha256": "83fb777a378205a92c270c640615a2cf3eeb0573702f0ecdea494a0d126e8811",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2106-1.0-0.0-topk.pt",
+      "size_bytes": 19878,
+      "sha256": "db6fe2f0e05d66a4b1dfb7b0f6eaf7a376359053c9d3e9444cd8492c36cc060f",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2106-1.0-0.25-binary.pt",
+      "size_bytes": 19905,
+      "sha256": "cf455f3b96c713d89477d608abbb768082118d1c176d912e710f1a136afd2d96",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2106-1.0-0.25-continuous_scaled.pt",
+      "size_bytes": 20068,
+      "sha256": "f5b1cf7fa2d46dc84e4d017e00933734440f4e34840ad6980703d8659f9d5f09",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2106-1.0-0.25-topk.pt",
+      "size_bytes": 19887,
+      "sha256": "20a4a5432a1b1060255fd8a2170397f758b60b7577520a2cb5c690944ef7fb79",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2106-1.0-1.0-binary.pt",
+      "size_bytes": 19896,
+      "sha256": "05b1d05ff677545be233db1a7aca1b35218d8086ad77b475084209c34fb231ad",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2106-1.0-1.0-continuous_scaled.pt",
+      "size_bytes": 20059,
+      "sha256": "5e33608ee55a064ce8c9ee39f6c52261d386f7114ad38d269aea8ffca9701989",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2106-1.0-1.0-topk.pt",
+      "size_bytes": 19878,
+      "sha256": "1ef4070448523a246d8afde7a9da11ae80dcde9586e5adfbfadfecbe84a29490",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2106-2.0-0.0-binary.pt",
+      "size_bytes": 19896,
+      "sha256": "48f1054b0978933e9ff1173e58781580513b0608ebd90fca0b128715f8023cfb",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2106-2.0-0.0-continuous_scaled.pt",
+      "size_bytes": 20059,
+      "sha256": "78d4f9a678cc80349eb6d37f65dbc58d4c04847cb25fda7ce81864369c7a8801",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2106-2.0-0.0-topk.pt",
+      "size_bytes": 19878,
+      "sha256": "2e1179e1dd5f9c4a0d1c045844322e4992aff28dd2ec012120cde1c4a87c95f0",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2106-2.0-0.25-binary.pt",
+      "size_bytes": 19905,
+      "sha256": "361dc81942c40be949a18129f3a4fefe86c70ee23f7249ba0c49fa8a53c9cf64",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2106-2.0-0.25-continuous_scaled.pt",
+      "size_bytes": 20068,
+      "sha256": "e11435931c66ddcd500861609008df34a092ff28ae9c2539f0b725e16ef567bc",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2106-2.0-0.25-topk.pt",
+      "size_bytes": 19887,
+      "sha256": "86f48e5fdd342524d2ebddfffce8c81a5594e247329d8ac5199475aedfb2177a",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2106-2.0-1.0-binary.pt",
+      "size_bytes": 19896,
+      "sha256": "5b81124c486e66aa2c8ab842610d52503f16df4dcffe02ab45563c4a476eb87d",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2106-2.0-1.0-continuous_scaled.pt",
+      "size_bytes": 20059,
+      "sha256": "d923bc241b9a4c9efee91d3c0a50681596d80a5010a4913b82a358356d49b0b3",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/2106-2.0-1.0-topk.pt",
+      "size_bytes": 19878,
+      "sha256": "db613c68b61b7242b5fcf985c66ff3c6b9e7d60eac3b8d3f8d4221073d9350d5",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/audit.json",
+      "size_bytes": 130,
+      "sha256": "ee55d34c363455b72c9fdeaf5d015fc34932836f493eec361814eb0cde397af5",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/freeze.json",
+      "size_bytes": 254,
+      "sha256": "6b725a5413d3d696b3b6323792e745e40b58e211b1a8181e42f81c11beb3e3c1",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/records.jsonl",
+      "size_bytes": 49365,
+      "sha256": "53ec1a93229bf97c0194b8622e232253db5069b97fcdaa388e4f1c5ee3cb95ea",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/summary.json",
+      "size_bytes": 7841,
+      "sha256": "703c067763435aecdbe57b65e1daada329277b700cf7714f24b726b88fa062c5",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/world-2101.pt",
+      "size_bytes": 991144,
+      "sha256": "48ce929793aab811c77add4d99b98b30ca017838210075bf7e33ff7d07e4d928",
+      "included": false,
+      "omission_reason": "Large input/activation dump"
+    },
+    {
+      "path": "outputs/world-2102.pt",
+      "size_bytes": 991144,
+      "sha256": "25d575ee19fe7ea5d56a9f51351d24f6b6da3d6ebf6703628d87f6b6c1d266e8",
+      "included": false,
+      "omission_reason": "Large input/activation dump"
+    },
+    {
+      "path": "outputs/world-2103.pt",
+      "size_bytes": 991144,
+      "sha256": "543acda763a2dd273f2510f57e09d3caba738cea4272a0bdf97b6892f9a5e419",
+      "included": false,
+      "omission_reason": "Large input/activation dump"
+    },
+    {
+      "path": "outputs/world-2104.pt",
+      "size_bytes": 991144,
+      "sha256": "b3463e550dc036a9ac23d215559351c12e7c57d424182a45f4447284e98e2022",
+      "included": false,
+      "omission_reason": "Large input/activation dump"
+    },
+    {
+      "path": "outputs/world-2105.pt",
+      "size_bytes": 991144,
+      "sha256": "af5b9d9e0103a1f0c607a35a370e7b26e190923529df5d1391524197dde2b58f",
+      "included": false,
+      "omission_reason": "Large input/activation dump"
+    },
+    {
+      "path": "outputs/world-2106.pt",
+      "size_bytes": 991144,
+      "sha256": "d9f14971ee985b56b98134030e077c9de2a946f1538923b6845001ec489309c7",
+      "included": false,
+      "omission_reason": "Large input/activation dump"
+    },
+    {
+      "path": "outputs/world_hashes.json",
+      "size_bytes": 524,
+      "sha256": "045120d2fd838bdde96f0471df138f83eecf7386521d9a441be740224260327c",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "run.log",
+      "size_bytes": 49392,
+      "sha256": "5f82303e9ae8249e9f51ac6988d1bea952b37a5a92952a209a4822cdee576e8a",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "run.py",
+      "size_bytes": 3749,
+      "sha256": "d2b4a75ded0c1a156bf6051e1c1da0ab843bf415bf185dd13831d1a2738aa05b",
+      "included": true,
+      "omission_reason": null
+    }
+  ]
+}
