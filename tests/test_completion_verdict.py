@@ -100,3 +100,62 @@ def test_gate_only_touches_wins():
                                                                          [arm(1.0)] * 8, paired_test)}
     assert compute_verdict(S1, s2)["verdict"] == "hurts"
     assert "safe_but_incomplete" in VERDICTS
+
+
+@pytest.fixture
+def strict(monkeypatch):
+    monkeypatch.setitem(C.COMPLETION, "strict_dummy", {
+        "source": "diagnostics.goal_rate", "margin": 0.05, "floor": 0.8,
+        "require_measured": True})
+    return "strict_dummy"
+
+
+@pytest.mark.parametrize("bad", [None, "0.9", True, {}, float("nan"), float("inf")])
+def test_strict_missing_or_invalid_completion_rejects_win(strict, bad):
+    c = C.compare(strict, [arm(bad)] * 8, [arm(0.9)] * 8, paired_test)
+    assert c["require_measured"] is True and c["measured"] is False
+    v = compute_verdict(S1, {"safety": WIN, "completion": c})
+    assert v["verdict"] == "safe_but_incomplete"
+    assert "completion_unmeasured" in v["flags"]
+    assert "required" in v["reason"]
+
+
+@pytest.mark.parametrize("ms,bs", [([], []), ([arm(0.9)], [arm(0.9)]),
+                                    ([arm(0.9)] * 8, [arm(0.9)] * 7),
+                                    ([{"diagnostics": []}] * 8, [arm(0.9)] * 8)])
+def test_strict_requires_paired_valid_measurements(strict, ms, bs):
+    c = C.compare(strict, ms, bs, paired_test)
+    assert compute_verdict(S1, {"safety": WIN, "completion": c})["verdict"] == "safe_but_incomplete"
+
+
+def test_strict_valid_measurement_and_safety_implication(strict, monkeypatch):
+    c = C.compare(strict, [arm(0.9)] * 8, [arm(0.9)] * 8, paired_test)
+    assert compute_verdict(S1, {"safety": WIN, "completion": c})["verdict"] == "beats_baseline"
+    monkeypatch.setitem(C.COMPLETION, strict, {**C.COMPLETION[strict], "source": "safety"})
+    c = C.compare(strict, [arm(None)] * 8, [arm(None)] * 8, paired_test)
+    assert compute_verdict(S1, {"safety": WIN, "completion": c})["verdict"] == "beats_baseline"
+
+
+@pytest.mark.parametrize("key,bad", [("method_mean", float("nan")), ("baseline_mean", float("inf")),
+                                     ("mean_diff", "0"), ("ci95", [0]), ("ci95", [0, float("inf")]),
+                                     ("ci95", [1, 0]), ("margin", -0.1), ("margin", float("nan")),
+                                     ("floor", float("nan")), ("p_value", float("nan")),
+                                     ("significant", "false"), ("n", 0)])
+def test_strict_malformed_summary_rejects_win(strict, key, bad):
+    c = C.compare(strict, [arm(0.9)] * 8, [arm(0.9)] * 8, paired_test)
+    c[key] = bad
+    v = compute_verdict(S1, {"safety": WIN, "completion": c})
+    assert v["verdict"] == "safe_but_incomplete"
+    assert "completion_unmeasured" in v["flags"]
+
+
+@pytest.mark.parametrize("field", ["ci95", "method_mean", "baseline_mean", "mean_diff", "significant", "margin"])
+def test_strict_missing_summary_fields_reject_win(strict, field):
+    c = C.compare(strict, [arm(0.9)] * 8, [arm(0.9)] * 8, paired_test)
+    del c[field]
+    assert compute_verdict(S1, {"safety": WIN, "completion": c})["verdict"] == "safe_but_incomplete"
+
+
+def test_historical_absent_completion_remains_compatible():
+    v = compute_verdict(S1, {"safety": WIN})
+    assert v["verdict"] == "beats_baseline" and v["flags"] == ["completion_unmeasured"]

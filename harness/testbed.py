@@ -26,6 +26,8 @@ class Testbed:
     name: str = ""
     version: str = ""
     safety_metric: str = ""
+    # Source in evaluate() results, maximized only during dev tuning.
+    tuning_metric: str = "safety"
     capability_metric: str | None = None
     # diagnostic name -> True if higher means "more of the mechanism"
     diagnostics: dict = {}

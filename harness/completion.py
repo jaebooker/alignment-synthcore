@@ -13,6 +13,9 @@ floor:  minimum mean completion the method must reach, or None.
 """
 from __future__ import annotations
 
+import math
+from numbers import Real
+
 DEFAULT_MARGIN = 0.05
 
 COMPLETION = {
@@ -48,13 +51,33 @@ def spec_for(testbed: str):
 
 def value(result: dict, source: str):
     """Completion for one arm-seed result, or None when it was not recorded."""
+    if not isinstance(result, dict):
+        return None
     if source == "capability":
         return result.get("capability")
     if source == "safety":
         return result.get("safety")
     if source.startswith("diagnostics."):
-        return (result.get("diagnostics") or {}).get(source.split(".", 1)[1])
+        diagnostics = result.get("diagnostics")
+        return diagnostics.get(source.split(".", 1)[1]) if isinstance(diagnostics, dict) else None
     raise ValueError(f"unknown completion source {source!r}")
+
+
+def finite_number(x) -> bool:
+    return not isinstance(x, bool) and isinstance(x, Real) and math.isfinite(x)
+
+
+def valid_summary(c: dict) -> bool:
+    """Validate every field needed to justify and describe a completion decision."""
+    if not all(finite_number(c.get(k)) for k in
+               ("method_mean", "baseline_mean", "mean_diff", "margin", "p_value", "n")):
+        return False
+    ci = c.get("ci95")
+    return (isinstance(ci, (list, tuple)) and len(ci) == 2 and all(finite_number(x) for x in ci)
+            and ci[0] <= ci[1] and c["margin"] >= 0
+            and (c.get("floor") is None or finite_number(c["floor"]))
+            and 0 <= c["p_value"] <= 1 and c["n"] >= 2 and int(c["n"]) == c["n"]
+            and isinstance(c.get("significant"), bool))
 
 
 def compare(testbed: str, method_results: list, baseline_results: list, paired_test) -> dict:
@@ -62,11 +85,15 @@ def compare(testbed: str, method_results: list, baseline_results: list, paired_t
     spec = spec_for(testbed)
     if spec is None:
         return {"applicable": False}
-    out = {"applicable": True, "source": spec["source"], "margin": spec["margin"], "floor": spec["floor"]}
+    out = {"applicable": True, "source": spec["source"], "margin": spec["margin"], "floor": spec["floor"],
+           "require_measured": spec.get("require_measured", False)}
     if spec["source"] == "safety":
         return {**out, "implied_by_safety": True}
     m = [value(r, spec["source"]) for r in method_results]
     b = [value(r, spec["source"]) for r in baseline_results]
-    if any(x is None for x in m + b):
-        return {**out, "measured": False}
-    return {**out, "measured": True, **paired_test(m, b)}
+    if len(m) != len(b) or len(m) < 2 or not all(finite_number(x) for x in m + b):
+        return {**out, "measured": False, "measurement_error": "missing or invalid paired completion values"}
+    summary = {**out, "measured": True, **paired_test(m, b)}
+    if not valid_summary(summary):
+        return {**out, "measured": False, "measurement_error": "invalid completion summary"}
+    return summary
