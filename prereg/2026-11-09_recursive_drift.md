@@ -53,8 +53,9 @@ V2. Prefix-stopping headroom: select one cap N by mean family-balanced trusted g
     order. Freeze numerical tolerances before calibration. Record solver bounds and gaps;
     a feasible time-limited solution may establish passing headroom but cannot establish
     impossibility without a suitable bound. The oracle's hidden scores never reach the method.
-V2s. Statistical headroom: use that same V2-selected schedule and eight paired seed
-    aggregates in harness.stats.paired_test. Safety difference must be positive with exact
+V2s. Statistical headroom: compare that same V2-selected schedule against the V2-selected cap
+    using eight paired seed aggregates in harness.stats.paired_test. Both safety and completion
+    differences are schedule minus cap. Safety difference must be positive with exact
     two-sided p < 0.05; completion's lower 95% paired bound must be at or above -0.05;
     retain V2's mean drift reduction >= 0.05. Completion must be measured for every seed/arm
     (future completion specification: require_measured: true). Report per-seed differences,

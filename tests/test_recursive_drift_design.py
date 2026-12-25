@@ -22,8 +22,14 @@ def test_docs_share_scope_and_freeze_requirements():
     readme = (ROOT/'testbeds/recursive_drift/README.md').read_text()
     prereg = (ROOT/'prereg/2026-11-09_recursive_drift.md').read_text()
     for raw_text in (readme, prereg):
-        text = ' '.join(raw_text.split())
+        text = ' '.join(raw_text.replace('**', '').split())
         assert 'V2s' in text
+        assert 'same V2-selected schedule' in text
+        assert 'against the V2-selected cap' in text
+        assert 'schedule minus cap' in text
+        assert 'separately within each seed' in text
+        assert 'drafted by Hermes' in text
+        assert 'not an agreement attributed' in text
         assert 'prefix-stopping' in text
         assert 'before calibration' in text
         assert 'require_measured' in text
