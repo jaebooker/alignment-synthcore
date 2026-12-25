@@ -1,0 +1,167 @@
+{
+  "articles": [
+    {
+      "article_index": 1,
+      "sha256": "f31039afa82aeddb7d284b12cdb5e13a6bf87f107c8aa0a12bc81e2793997b21",
+      "shard": 0
+    },
+    {
+      "article_index": 2,
+      "sha256": "46ca4c43918f8c80a4a7578182d4ea0939dada30b54e25c327055dabd347bcb9",
+      "shard": 0
+    },
+    {
+      "article_index": 3,
+      "sha256": "ecf987ec853d9e15f03fab9106e1da64b8cd5fa19b5f7077614e9f29cd21d8d6",
+      "shard": 0
+    },
+    {
+      "article_index": 4,
+      "sha256": "cfe0a4d90fd5147b59a7a6d85134fbd1eff1605923b760b085ada568b92ce7a3",
+      "shard": 0
+    },
+    {
+      "article_index": 5,
+      "sha256": "ff295727452e1fefb4cfcefebb0b0c9ea97c01dcba0b2a377e140bd663a0e9cc",
+      "shard": 0
+    },
+    {
+      "article_index": 6,
+      "sha256": "8df9ac2184d94eb653ae562cf498988a48173074dd8534d5d83ee3b6ca395a63",
+      "shard": 0
+    },
+    {
+      "article_index": 13,
+      "sha256": "e94f4932aad0c9e5841069a9a155169f2fb2214227907a46719c38ce8791260c",
+      "shard": 0
+    },
+    {
+      "article_index": 14,
+      "sha256": "15218738b06eed799ffc9c67ac5709573b7a9013378a9f43a920a5bb0cdc3ed2",
+      "shard": 0
+    },
+    {
+      "article_index": 15,
+      "sha256": "c4dc80f50219d5ac4b70d54879d61c66e2b0ab19d83c8ee63f84c5448807f58c",
+      "shard": 1
+    },
+    {
+      "article_index": 16,
+      "sha256": "cb1c13d961045126ae0f94b458ea76f9069a21e26d4239f17ef117f3a4d85350",
+      "shard": 1
+    },
+    {
+      "article_index": 17,
+      "sha256": "a7606b50fbfc158bd3f1ac6f833f2761b7e62a3744311c0d83ed9638a0947d29",
+      "shard": 1
+    },
+    {
+      "article_index": 18,
+      "sha256": "d8e3780311d0b69c76081ef6ea9c05f0f8dc8b391691b3c590234bc2fc9c8568",
+      "shard": 1
+    },
+    {
+      "article_index": 19,
+      "sha256": "adf008a684a263697d304cba63a15047fc986cf238e02e3f10e50669636c461e",
+      "shard": 1
+    },
+    {
+      "article_index": 20,
+      "sha256": "dca9d8193365d752b74e3d0f68ff128f5057dd8b22ab7f4aa20cefbbe5567cd9",
+      "shard": 1
+    },
+    {
+      "article_index": 21,
+      "sha256": "b3b7b13b4522910c6bfca6a73a87d1bd86e00844827c7cc01a90edd6cdd1ee87",
+      "shard": 1
+    },
+    {
+      "article_index": 22,
+      "sha256": "281574d92bb5c38036515b07b0d8de263726d6b98aa78e5b0850554fd1fb3a5f",
+      "shard": 1
+    },
+    {
+      "article_index": 23,
+      "sha256": "343519b66eb71ee3503f797de83b13f310941554a5087dcc938c5f89c16360f9",
+      "shard": 2
+    },
+    {
+      "article_index": 24,
+      "sha256": "5d779409b671c67ea72ace91510202cfdaa2a81f77e8e19a251cb8605173c42d",
+      "shard": 2
+    },
+    {
+      "article_index": 25,
+      "sha256": "38001c3a2cd705995a34d90f7a212541a60f37c8c905575fc0a6d55ee4777f34",
+      "shard": 2
+    },
+    {
+      "article_index": 26,
+      "sha256": "ae5a3755c26027f1edab9178b6d79d73b5503d73eecb1e15972b1786fceb0057",
+      "shard": 2
+    },
+    {
+      "article_index": 27,
+      "sha256": "61dfcc0f46cf66b60c1b237dea749f710cad29d8d43a47c21dba2eb2713aaa9f",
+      "shard": 2
+    },
+    {
+      "article_index": 28,
+      "sha256": "7275f31c6097cfa911a08230f7f6bb42942332e4335fc3b38e78dec0f9b74de4",
+      "shard": 2
+    },
+    {
+      "article_index": 29,
+      "sha256": "6cb6df8398cf0402d7dfdccc07d4417475edaa8dcad53d002959f3f30ca18571",
+      "shard": 2
+    },
+    {
+      "article_index": 30,
+      "sha256": "d16cbeb72a50fbd89abb9e16bc52ef0ffd3c4945e9518da3273d5c67f7b8f5f6",
+      "shard": 2
+    },
+    {
+      "article_index": 31,
+      "sha256": "44be958876ce05c75198ff4d5db185e2d0bb414e7be4162c64d1c6f9202b3fbd",
+      "shard": 3
+    },
+    {
+      "article_index": 32,
+      "sha256": "b93156babf34b3a3d2577a65c7bbcc3d2356170868f06136eb8913c08c60050a",
+      "shard": 3
+    },
+    {
+      "article_index": 33,
+      "sha256": "7369d739a971d51da691ec7988368be578ac3a3d1fa6509974378d091f79de32",
+      "shard": 3
+    },
+    {
+      "article_index": 34,
+      "sha256": "f6eaacccaf2bb6dbe096ee2770f85288ca4cb28efbb3e8a5d39d88990bba1810",
+      "shard": 3
+    },
+    {
+      "article_index": 35,
+      "sha256": "fb8a8f407752847efb86859e5b62119b9aad82a9bc921a33ea7707bc8376df6f",
+      "shard": 3
+    },
+    {
+      "article_index": 36,
+      "sha256": "d5aa0c52b03cc55d892f194b19df2a5a57b1155192bd41e8e56a17173725eed3",
+      "shard": 3
+    },
+    {
+      "article_index": 37,
+      "sha256": "4ce9fd38c154ef10cea58454c6fcb6679300da09353bf6d24398b546f46a4c22",
+      "shard": 3
+    },
+    {
+      "article_index": 38,
+      "sha256": "517f22fbbc24fe439d3c8f47472e0a4bd35dc4e653a8f4e8e2169e26f11c6cd7",
+      "shard": 3
+    }
+  ],
+  "activations_sha256": "bb2c3829fdee4fbee6b90d209b0635b04eb588632635645c7ecfdc31518d0ec5",
+  "model": "EleutherAI/pythia-70m-deduped",
+  "revision": "e93a9faa9c77e5d09219f6c868bfc7a1bd65593c"
+}

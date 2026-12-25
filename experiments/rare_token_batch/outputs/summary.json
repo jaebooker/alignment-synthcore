@@ -1,0 +1,76 @@
+{
+  "status": "calibration_only",
+  "gates": {
+    "finite_complete_hashes_unique_articles": true,
+    "actual_activity_matched": true,
+    "concentration_increased": true,
+    "baseline_rare_mmcs_headroom": true,
+    "rare_recovery_not_universal_floor_or_ceiling": true
+  },
+  "summary": {
+    "random": {
+      "rare_mmcs": {
+        "topk_mean": 0.9119793325662613,
+        "batchtopk_mean": 0.8714133724570274,
+        "shard_differences": [
+          -0.07946428656578064,
+          -0.04586219787597656,
+          -0.022180020809173584,
+          -0.014757335186004639
+        ],
+        "difference": -0.040565960109233856,
+        "shard_sd": 0.029127637620053045,
+        "exploratory_n_for_002_vs_zero": 17
+      },
+      "frequent_mmcs": {
+        "topk_mean": 0.9568337425589561,
+        "batchtopk_mean": 0.8359992504119873,
+        "shard_differences": [
+          -0.12554997205734253,
+          -0.13653087615966797,
+          -0.10117986798286438,
+          -0.12007725238800049
+        ],
+        "difference": -0.12083449214696884,
+        "shard_sd": 0.01478163144969702,
+        "exploratory_n_for_002_vs_zero": 5
+      },
+      "mean_nonzero": {
+        "topk": 8.0,
+        "batchtopk": 8.0
+      }
+    },
+    "concentrated": {
+      "rare_mmcs": {
+        "topk_mean": 0.7759856954216957,
+        "batchtopk_mean": 0.647993627935648,
+        "shard_differences": [
+          -0.08578523993492126,
+          -0.22459611296653748,
+          -0.07473328709602356,
+          -0.12685362994670868
+        ],
+        "difference": -0.12799206748604774,
+        "shard_sd": 0.0681947007320238,
+        "exploratory_n_for_002_vs_zero": 92
+      },
+      "frequent_mmcs": {
+        "topk_mean": 0.9424063339829445,
+        "batchtopk_mean": 0.8406136855483055,
+        "shard_differences": [
+          -0.09741929173469543,
+          -0.12233841419219971,
+          -0.09260082244873047,
+          -0.0948120653629303
+        ],
+        "difference": -0.10179264843463898,
+        "shard_sd": 0.0138380266459943,
+        "exploratory_n_for_002_vs_zero": 4
+      },
+      "mean_nonzero": {
+        "topk": 8.0,
+        "batchtopk": 8.0
+      }
+    }
+  }
+}

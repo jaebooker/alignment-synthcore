@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "preserved_date": "2026-12-25",
+  "original_directory": "/Users/jaesonbooker/Downloads/alignment-synthcore/experiments/rare_token_batch",
+  "files": [
+    {
+      "path": "FINDINGS.md",
+      "size_bytes": 4612,
+      "sha256": "13d4904dd1f682ebb5d2e9a15369e57cf7bc737a8a5b6b5e34ad0aa3a07caae8",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "PROTOCOL.md",
+      "size_bytes": 3198,
+      "sha256": "a2f2f39c79dff157d8cb0702ffaab7c1d5fefd2d22db4da5303a63967b269f9f",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 1615,
+      "sha256": "716ca344186b84100e0be3e5c33712acee110769c2c2dceb8955fa8a2e18bc50",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "__pycache__/analyze.cpython-39.pyc",
+      "size_bytes": 4224,
+      "sha256": "0e901dc311c639eb73c34f89f8e34eab658463a7e0b6b218cbd9bcc671b2376f",
+      "included": false,
+      "omission_reason": "Python bytecode cache"
+    },
+    {
+      "path": "__pycache__/run.cpython-39.pyc",
+      "size_bytes": 5467,
+      "sha256": "66b19bf3f7f2ce203dda76e20d752f0d42d8cc0bf65aef7cd60fed5673478ce4",
+      "included": false,
+      "omission_reason": "Python bytecode cache"
+    },
+    {
+      "path": "analyze.py",
+      "size_bytes": 2537,
+      "sha256": "b4f820bb3ff01745129009e4aa763bce73dd96bb6d4a432c3328280323b8bfb9",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/activations.pt",
+      "size_bytes": 33690096,
+      "sha256": "bb2c3829fdee4fbee6b90d209b0635b04eb588632635645c7ecfdc31518d0ec5",
+      "included": false,
+      "omission_reason": "Large input/activation dump"
+    },
+    {
+      "path": "outputs/freeze.json",
+      "size_bytes": 253,
+      "sha256": "7a6be7e75663cee1e077da054d4c59518655c4375176e88d9b7c4ee0cad05495",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/inputs.json",
+      "size_bytes": 4722,
+      "sha256": "43784de2a3778f0f90920dba126fee2eb997bf2fc99045230eb4ce7ae823dff0",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/records.jsonl",
+      "size_bytes": 14829,
+      "sha256": "4ba2b72a7d7b54474ccb1f48058cc8f3d427e717ec57f06576681f14832ac17e",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "outputs/summary.json",
+      "size_bytes": 2169,
+      "sha256": "fab2fc5703d86c0dfee2b5b43763b20284fd4c3e12bb9a3b4f17b261bf8dfa21",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "run-http.log",
+      "size_bytes": 15750,
+      "sha256": "0b180754b0bfdd4c071a14601704a1fcefc5ac176d48c0f18c5346229f859386",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "run.log",
+      "size_bytes": 295,
+      "sha256": "262ab38b60c11b381e30dd7594dc8039a99d4d30715a8a7e2dc6045eee3a2d65",
+      "included": true,
+      "omission_reason": null
+    },
+    {
+      "path": "run.py",
+      "size_bytes": 5162,
+      "sha256": "a24a1ce95a825068bc44f4ac3c0a22f21b9a46e4d105b1fc63d9d7f157a62f14",
+      "included": true,
+      "omission_reason": null
+    }
+  ]
+}
